@@ -1,0 +1,24 @@
+[Unit]
+Description=NewPVT Telegram Session Manager Bot
+After=network-online.target mongod.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=ubuntu
+Group=ubuntu
+WorkingDirectory=/opt/newpvt
+EnvironmentFile=/opt/newpvt/.env
+ExecStart=/opt/newpvt/venv/bin/python /opt/newpvt/main.py
+Restart=always
+RestartSec=5
+TimeoutStopSec=30
+KillSignal=SIGINT
+UMask=0077
+LimitNOFILE=65536
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=newpvt-bot
+
+[Install]
+WantedBy=multi-user.target
